@@ -21,7 +21,7 @@ export async function POST(request: NextRequest): Promise<NextResponse<SaveHisto
       )
     }
 
-    const { data, error } = await supabase
+    const { data, error } = await supabase!
       .from('spec_generations')
       .insert({
         platform_type: platformType,
