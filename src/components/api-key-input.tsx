@@ -54,7 +54,15 @@ export function ApiKeyInput({ value, onChange }: ApiKeyInputProps) {
         <p className="text-xs text-destructive">Invalid API key format</p>
       )}
       <p className="text-xs text-muted-foreground">
-        Your key is stored locally and never sent to our servers.
+        Your key stays in your browser.{" "}
+        <a
+          href="https://github.com/furkanigsiz/Specgen"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="text-amber-600 hover:text-amber-700 dark:text-amber-500 dark:hover:text-amber-400 underline underline-offset-2"
+        >
+          Don't trust us? Check the code
+        </a>
       </p>
     </div>
   )
