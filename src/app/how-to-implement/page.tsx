@@ -2,7 +2,7 @@
 
 import dynamic from "next/dynamic"
 import Link from "next/link"
-import { ArrowLeft, Sparkles, FolderOpen, FileCode, Copy, Check, Zap } from "lucide-react"
+import { ArrowLeft, FolderOpen, FileCode, Copy, Check, Zap } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Card } from "@/components/ui/card"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
@@ -253,11 +253,8 @@ export default function HowToImplementPage() {
       
       <header className="relative border-b border-border/40 backdrop-blur-sm sticky top-0 z-50 bg-background/80">
         <div className="container mx-auto px-4 sm:px-6 py-3 sm:py-4 flex items-center justify-between">
-          <Link href="/" className="flex items-center gap-2">
-            <div className="size-8 rounded-lg bg-gradient-to-br from-amber-500 to-orange-600 flex items-center justify-center">
-              <Sparkles className="size-4 text-white" />
-            </div>
-            <span className="font-semibold text-lg">SpecGen</span>
+          <Link href="/" className="font-semibold text-lg hover:text-amber-600 dark:hover:text-amber-500 transition-colors">
+            SpecGen
           </Link>
           <ThemeToggle />
         </div>
@@ -400,7 +397,7 @@ export default function HowToImplementPage() {
 
       <footer className="relative border-t border-border/40 py-4 sm:py-6 mt-12">
         <div className="container mx-auto px-4 sm:px-6 text-center text-xs sm:text-sm text-muted-foreground">
-          Built with Next.js, Tailwind CSS, and Gemini AI
+          No PMs were mass-produced in the making of this tool 🤖
         </div>
       </footer>
     </div>

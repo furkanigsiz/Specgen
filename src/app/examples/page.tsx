@@ -3,7 +3,7 @@
 import dynamic from "next/dynamic"
 import { useState } from "react"
 import Link from "next/link"
-import { ArrowLeft, Smartphone, Globe, Monitor, Sparkles, BookOpen } from "lucide-react"
+import { ArrowLeft, Smartphone, Globe, Monitor, BookOpen } from "lucide-react"
 
 const ThemeToggle = dynamic(() => import("@/components/theme-toggle").then(mod => ({ default: mod.ThemeToggle })), { ssr: false })
 import { Button } from "@/components/ui/button"
@@ -326,11 +326,8 @@ export default function ExamplesPage() {
       
       <header className="relative border-b border-border/40 backdrop-blur-sm sticky top-0 z-50 bg-background/80">
         <div className="container mx-auto px-4 sm:px-6 py-3 sm:py-4 flex items-center justify-between">
-          <Link href="/" className="flex items-center gap-2">
-            <div className="size-8 rounded-lg bg-gradient-to-br from-amber-500 to-orange-600 flex items-center justify-center">
-              <Sparkles className="size-4 text-white" />
-            </div>
-            <span className="font-semibold text-lg">SpecGen</span>
+          <Link href="/" className="font-semibold text-lg hover:text-amber-600 dark:hover:text-amber-500 transition-colors">
+            SpecGen
           </Link>
           <div className="flex items-center gap-1">
             <ThemeToggle />
