@@ -29,6 +29,10 @@ export function IdeaInput({
       e.preventDefault();
       onSubmit();
     }
+    if (e.key === 'Escape' && onBack) {
+      e.preventDefault();
+      onBack();
+    }
   };
 
   return (

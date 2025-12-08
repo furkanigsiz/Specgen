@@ -42,6 +42,7 @@ export function WizardContainer() {
   const [isAnimating, setIsAnimating] = useState(false)
   const [animationDirection, setAnimationDirection] = useState<'forward' | 'backward'>('forward')
   const [projectName, setProjectName] = useState("")
+  const [generationPhase, setGenerationPhase] = useState<'requirements' | 'design' | 'tasks'>('requirements')
   const prevStepRef = useRef<WizardStep>(state.step)
 
   const handleStepChange = useCallback(() => {
@@ -87,6 +88,10 @@ export function WizardContainer() {
   const generateSpecs = useCallback(async () => {
     if (!state.platformType) return
 
+    setGenerationPhase('requirements')
+    const phaseTimer1 = setTimeout(() => setGenerationPhase('design'), 4000)
+    const phaseTimer2 = setTimeout(() => setGenerationPhase('tasks'), 8000)
+
     try {
       const response = await fetch("/api/generate", {
         method: "POST",
@@ -106,6 +111,9 @@ export function WizardContainer() {
         throw new Error(data.error || "Failed to generate specs")
       }
 
+      clearTimeout(phaseTimer1)
+      clearTimeout(phaseTimer2)
+
       if (data.specs) {
         setResult(data.specs)
         const name = data.projectName || "project"
@@ -114,6 +122,8 @@ export function WizardContainer() {
         saveHistory(data.specs, name)
       }
     } catch (err) {
+      clearTimeout(phaseTimer1)
+      clearTimeout(phaseTimer2)
       const message = err instanceof Error ? err.message : "An unexpected error occurred"
       setError(message)
       toast.error(message)
@@ -166,7 +176,7 @@ export function WizardContainer() {
         ) : null
 
       case "generating":
-        return <LoadingState message="Generating your specs..." />
+        return <LoadingState message="Generating your specs..." currentPhase={generationPhase} />
 
       case "result":
         return state.generatedSpecs ? (

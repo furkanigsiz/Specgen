@@ -154,6 +154,17 @@ export function TechStackSelector({
   onLetAIDecide,
 }: TechStackSelectorProps) {
   const techOptions = TECH_OPTIONS_DETAILED[platformType];
+
+  const handleKeyDown = (e: React.KeyboardEvent) => {
+    if (e.key === 'Escape' && onBack) {
+      e.preventDefault();
+      onBack();
+    }
+    if (e.key === 'Enter' && e.ctrlKey && selected.length > 0) {
+      e.preventDefault();
+      onSubmit();
+    }
+  };
   
   const groupedOptions = CATEGORY_ORDER
     .map(category => ({
@@ -185,7 +196,7 @@ export function TechStackSelector({
   };
 
   return (
-    <div className="w-full max-w-2xl mx-auto">
+    <div className="w-full max-w-2xl mx-auto" onKeyDown={handleKeyDown} tabIndex={-1}>
       <div className="text-center mb-6 sm:mb-8">
         <h2 className="text-xl sm:text-2xl font-bold mb-2">Select Tech Stack</h2>
         <p className="text-sm sm:text-base text-muted-foreground">
